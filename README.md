@@ -59,7 +59,12 @@ cp .env.example .env        # then fill in the keys
 ```
 
 You need:
-- An **LLM key**. OpenAI is the default. For another provider set `LLM_PROVIDER` and `LLM_MODEL`, and install its package (see `requirements.txt`).
+- An **LLM**. The default is **IBM Bob** (`LLM_PROVIDER=bob`):
+  1. Install Bob Shell and check `bob --version`.
+  2. Go to <https://bob.ibm.com>, log in, open your subscription instance, **API key management**, and create a key with **Scope = Inference**. Copy it immediately; it is shown only once.
+  3. Put it in `.env` as `BOB_API_KEY=...` (a *general* key also needs `BOB_TEAM_ID`).
+
+  Bob's API keys work through Bob Shell (`bob run`), not a chat-completions endpoint, so [`src/bob_llm.py`](src/bob_llm.py) wraps `bob run --format json` as a LangChain chat model and emulates `with_structured_output` (JSON schema + Pydantic validation + one self-repair) and `bind_tools`. Each call runs in an empty temp workspace with tools disabled. Other providers (`openai`, `groq`, `anthropic`, `google`) also work: set `LLM_PROVIDER`, the key and `LLM_MODEL`.
 - A free **Adzuna key** (`ADZUNA_APP_ID`, `ADZUNA_APP_KEY`) from <https://developer.adzuna.com/>.
 
 ## Run
@@ -77,7 +82,7 @@ Replay mode (no network, uses the disk cache from earlier runs): `JOBS_MODE=repl
 ## Tests
 
 ```bash
-pytest          # 38 tests, no network and no API keys needed
+pytest          # 44 tests, no network and no API keys needed
 ```
 
 Unit tests cover dedupe, salary maths, skill merging, confidence rules, the number checker and API backoff and caching. Integration tests run the real graph with a fake LLM and a fake jobs API. They cover the pause and resume, the second pause, the broaden loop, more than 200 postings, no salary, an invented number, API down, an unsupported country and an LLM outage.
@@ -125,7 +130,7 @@ All thresholds are in [`src/config.py`](src/config.py).
 ## Layout
 
 ```
-src/  state.py graph.py models.py stats.py prompts.py config.py llm.py render.py runner.py
+src/  state.py graph.py models.py stats.py prompts.py config.py llm.py bob_llm.py render.py runner.py
       nodes/ intake.py search.py analysis.py brief.py     tools/ adzuna.py
 tests/  cli.py  app.py  make_samples.py  samples/  WRITEUP.md
 ```

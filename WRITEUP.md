@@ -26,7 +26,9 @@ Pause 1 is in `clarify`. `assess_request` (LLM, structured output) sets `is_clea
 - **Dedupe can over-merge** genuine duplicate-looking openings, and reposts under a new company string slip through.
 - **Heuristics:** hourly detection (an "annual" figure under about USD 150 equivalent) uses fixed approximate exchange rates and could misread unusual currencies. Currency is never converted.
 - **In-memory persistence.** `MemorySaver` and `InMemoryStore` do not survive a restart.
-- **Not run on real APIs in this repo's first commit.** The code was tested with a fake LLM and fake jobs API (38 tests); sample runs must be generated with real keys using `make_samples.py`.
+- **Not run on real APIs in this repo's first commit.** The code was tested with a fake LLM and fake jobs API (44 tests); sample runs must be generated with real keys using `make_samples.py`.
+
+- **Bob as the LLM is a CLI wrapper.** Bob API keys authenticate Bob Shell, not a chat-completions endpoint, so each LLM call spawns `bob run`. It is slower than a direct API, structured output and tool calling are emulated with JSON-in-prompt (validated by Pydantic, with one repair attempt), and parallel batches are throttled by `BOB_MAX_CONCURRENCY`. Native tool-calling providers are supported by switching `LLM_PROVIDER`.
 
 ## What's next
 1. Fetch full posting pages (where terms allow) or add a second source to get complete descriptions and better pay coverage.

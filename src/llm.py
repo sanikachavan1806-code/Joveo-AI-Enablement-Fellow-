@@ -12,10 +12,13 @@ class StructuredOutputError(RuntimeError):
 
 
 def get_llm(model: str | None = None):
-    provider = os.getenv("LLM_PROVIDER", "openai").lower()
+    provider = os.getenv("LLM_PROVIDER", "bob").lower()
     name = model or os.getenv("LLM_MODEL") or DEFAULT_MODELS.get(provider)
-    if not name:
+    if not name and provider != "bob":     # Bob picks its own model; no name needed
         raise RuntimeError(f"Set LLM_MODEL for provider '{provider}'.")
+    if provider == "bob":
+        from src.bob_llm import BobShellChat
+        return BobShellChat()
     if provider == "openai":
         from langchain_openai import ChatOpenAI
         return ChatOpenAI(model=name, temperature=0, timeout=60, max_retries=2)
@@ -42,7 +45,7 @@ def call_structured(schema: type[BaseModel], messages: list[BaseMessage]) -> Bas
     fallback = os.getenv("FALLBACK_LLM_MODEL")
     if fallback:
         models.append(get_llm(fallback))
-    kwargs = {"method": "function_calling"} if os.getenv("LLM_PROVIDER", "openai") in ("openai", "groq") else {}
+    kwargs = {"method": "function_calling"} if os.getenv("LLM_PROVIDER", "bob") in ("openai", "groq") else {}
     last: Exception | None = None
     for llm in models:
         runnable = llm.with_structured_output(schema, **kwargs)
