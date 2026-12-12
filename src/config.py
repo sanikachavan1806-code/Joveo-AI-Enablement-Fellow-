@@ -3,7 +3,7 @@ import os
 
 from dotenv import load_dotenv
 
-load_dotenv()
+load_dotenv(override=True)   # the project .env wins over stale keys exported in the shell
 
 # --- Search / loop limits -------------------------------------------------
 TARGET_POSTINGS = 250        # try to fetch up to this many postings (shows batching)
