@@ -144,7 +144,8 @@ def show_brief(result: dict) -> None:
             st.dataframe(pd.DataFrame([
                 ("Postings analysed", sal.get("postings")), ("Employer-stated salaries", sal.get("disclosed")),
                 ("Predicted salaries ignored", sal.get("predicted_ignored")),
-                ("Hourly values converted to annual", sal.get("hourly_converted")),
+                ("Hourly/monthly values converted to annual", sal.get("hourly_converted")),
+                ("Other-currency salaries excluded", sal.get("other_currency_excluded")),
                 ("Implausible values removed", sal.get("implausible_removed")),
                 ("Outliers removed", sal.get("outliers_removed")), ("Used for the band", sal.get("used"))],
                 columns=["Step", "Postings"]), hide_index=True, width="stretch")

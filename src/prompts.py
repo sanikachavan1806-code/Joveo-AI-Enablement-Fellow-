@@ -29,9 +29,9 @@ Return:
 
 FETCH_SYSTEM = """You are the data-gathering step of a job-market agent. Use the search_jobs tool to fetch real postings.
 Rules:
-- Search the PRIMARY title first. Request page 1, then following pages, until you have about the target number of
-  postings or a page returns fewer than 50 postings (no more results).
-- Then, only if budget allows, search the other title variants (page 1-2 each).
+- Search the PRIMARY title first. Request page 1, then the following pages (you may request several pages in one
+  turn), until you have about the target number of postings or has_more is false (no more results).
+- Then, only if budget allows, search the other title variants (pages 1-2 each).
 - Use exactly the country, location and max_days_old you are given. Never invent postings.
 - You may issue several tool calls at once. Stop (reply without tool calls) when done or when the tool reports an error twice.
 - You cannot compute anything; just fetch."""
@@ -49,10 +49,11 @@ BRIEF_SYSTEM = """You write the text of a market brief for a customer success ma
 Hard rules:
 1. Use ONLY numbers that appear in FACTS. Never calculate, estimate, round differently, or add new numbers.
    Write numbers in full (e.g. 'USD 85,000', '41%'); do not use 'k' abbreviations or ranges like '50-60k'.
-2. Do not use any number that is not in FACTS. Avoid count words like 'three' next to digits.
+2. Do not use any number that is not in FACTS. FACTS.definitions holds the fixed definitions you may quote (the recent-posting window in days, and the 25th/50th/75th percentiles of the salary band). Avoid count words like 'three' next to digits.
 3. Postings show demand, not candidate supply: call the hiring outlook a demand-based estimate.
-4. Be honest about limits (skills come from truncated snippets; pay is only employer-stated pay).
+4. Be honest about limits (skills are counted from the posting text the API returned, which may be truncated; pay is only employer-stated pay).
 5. Write exactly one insight text for every spec key given, using the key unchanged. Do not change confidence.
 6. summary: 2-3 sentences. outlook_reason: ONE line explaining the given outlook label (do not change the label).
 7. recommended_title: pick one real title from FACTS.title_variants.
-8. job_ad_opening: 2-3 sentences that lead with the top skills from FACTS; no numbers."""
+8. If FACTS.data_scope is not empty, say in the summary what the data covers (e.g. remote jobs open to the country, no city filter).
+9. job_ad_opening: 2-3 sentences that lead with the top skills from FACTS; no numbers."""

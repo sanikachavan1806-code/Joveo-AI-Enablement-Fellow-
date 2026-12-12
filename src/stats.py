@@ -55,14 +55,21 @@ def percentile(values: list[float], q: float) -> float:
 
 
 # ------------------------------------------------------------------ salary
-# Approximate USD value of one unit of local currency. Used ONLY to judge whether an
-# amount is plausible and whether it looks hourly. Reported figures are never converted.
+# Approximate USD value of one unit of local currency. Used ONLY to judge plausibility and to detect hourly-looking
+# amounts when a source gives no period. Salaries are never converted between currencies: postings quoted in a
+# currency other than the reporting one are excluded and counted, because fixed rates would invent precision.
 USD_RATE = {
-    "USD": 1.0, "GBP": 1.27, "EUR": 1.08, "INR": 0.012, "AUD": 0.66, "CAD": 0.74,
-    "CHF": 1.1, "BRL": 0.2, "MXN": 0.055, "NZD": 0.6, "PLN": 0.25, "SGD": 0.74, "ZAR": 0.054,
+    "USD": 1.0, "GBP": 1.27, "EUR": 1.08, "INR": 0.012, "AUD": 0.66, "CAD": 0.74, "CHF": 1.1, "BRL": 0.2,
+    "MXN": 0.055, "NZD": 0.6, "PLN": 0.25, "SGD": 0.74, "ZAR": 0.054, "SEK": 0.095, "NOK": 0.093, "DKK": 0.145,
+    "AED": 0.272, "JPY": 0.0067, "KRW": 0.00073, "CNY": 0.138, "HKD": 0.128, "PHP": 0.0175, "IDR": 0.000063,
+    "MYR": 0.22, "THB": 0.028, "VND": 0.00004, "NGN": 0.00065, "KES": 0.0077, "EGP": 0.02, "TRY": 0.03,
+    "ARS": 0.001, "CLP": 0.00105, "COP": 0.00024, "PEN": 0.27, "UAH": 0.024, "RON": 0.22, "CZK": 0.043,
+    "ILS": 0.27, "PKR": 0.0036, "BDT": 0.0083, "LKR": 0.0033,
 }
-HOURLY_BELOW_USD = 150          # an "annual" figure below this (USD-equivalent) is really hourly
+HOURLY_BELOW_USD = 150          # with no stated period, an amount below this (USD-equivalent) is read as hourly
 HOURS_PER_YEAR = 2080
+PERIOD_TO_ANNUAL = {"hourly": HOURS_PER_YEAR, "hour": HOURS_PER_YEAR, "daily": 260, "day": 260, "weekly": 52,
+                    "week": 52, "biweekly": 26, "monthly": 12, "month": 12, "annual": 1, "yearly": 1, "year": 1}
 PLAUSIBLE_ANNUAL_USD = (2_000, 1_000_000)
 
 
@@ -76,21 +83,28 @@ def disclosed_salary(p: dict) -> Optional[float]:
     return sum(vals) / len(vals)
 
 
-def to_annual(value: float, currency: str) -> tuple[Optional[float], bool]:
-    """Return (annual amount or None if implausible, was_hourly_converted)."""
-    rate = USD_RATE.get(currency, 1.0)
-    hourly = value * rate < HOURLY_BELOW_USD
-    annual = value * HOURS_PER_YEAR if hourly else value
+def to_annual(value: float, currency: str, period: Optional[str] = None) -> tuple[Optional[float], bool]:
+    """Return (annual amount in the same currency, or None if implausible; was_period_converted).
+
+    A stated period (hourly/monthly/...) is used when present; otherwise hourly is inferred from the magnitude.
+    """
+    rate = USD_RATE.get(currency)
+    if rate is None:
+        return None, False                              # unknown currency: cannot judge it, drop it
+    mult = PERIOD_TO_ANNUAL.get((period or "").lower())
+    if mult is None:                                    # period unknown -> infer from magnitude
+        mult = HOURS_PER_YEAR if value * rate < HOURLY_BELOW_USD else 1
+    annual = value * mult
     lo, hi = PLAUSIBLE_ANNUAL_USD
     if not (lo <= annual * rate <= hi):
-        return None, hourly
-    return annual, hourly
+        return None, mult != 1
+    return annual, mult != 1
 
 
 def salary_stats(postings: list[dict], currency: str) -> dict:
-    """Median and middle 50% of employer-stated annual salaries, plus transparency counters."""
+    """Median and middle 50% of employer-stated annual salaries in ONE currency, plus transparency counters."""
     n = len(postings)
-    disclosed = predicted = hourly_converted = implausible = 0
+    disclosed = predicted = period_converted = other_currency = implausible = 0
     items: list[tuple[str, float]] = []
     for p in postings:
         has_amount = any(p.get(k) not in (None, "", 0, 0.0) for k in ("salary_min", "salary_max"))
@@ -101,11 +115,15 @@ def salary_stats(postings: list[dict], currency: str) -> dict:
         if mid is None:
             continue
         disclosed += 1
-        annual, was_hourly = to_annual(mid, currency)
+        cur = (p.get("salary_currency") or currency).upper()
+        if cur != currency:                              # never mix currencies in one band
+            other_currency += 1
+            continue
+        annual, per_conv = to_annual(mid, cur, p.get("salary_period"))
         if annual is None:
             implausible += 1
             continue
-        hourly_converted += was_hourly
+        period_converted += per_conv
         items.append((str(p["id"]), annual))
 
     outliers = 0
@@ -122,12 +140,13 @@ def salary_stats(postings: list[dict], currency: str) -> dict:
         "currency": currency, "period": "annual", "postings": n,
         "disclosed": disclosed, "predicted_ignored": predicted,
         "implausible_removed": implausible, "outliers_removed": outliers,
-        "hourly_converted": hourly_converted, "used": len(items),
+        "hourly_converted": period_converted, "other_currency_excluded": other_currency, "used": len(items),
         "disclosure_rate": round(disclosed / n, 4) if n else 0.0,
         "used_ids": [i for i, _ in items], "band": None, "reason": "",
     }
     if len(items) < config.MIN_SALARIES:
-        out["reason"] = (f"only {len(items)} usable employer-stated salaries "
+        extra = f", {other_currency} more were quoted in other currencies and excluded" if other_currency else ""
+        out["reason"] = (f"only {len(items)} usable employer-stated {currency} salaries{extra} "
                          f"(minimum {config.MIN_SALARIES}); no salary band is given")
         return out
     vals = [v for _, v in items]

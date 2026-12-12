@@ -1,0 +1,317 @@
+{
+  "status": "ok",
+  "generated_at": "2026-12-12 11:24 UTC",
+  "role": "Data Analyst",
+  "location": "Bangalore",
+  "country": "in",
+  "summary": "Data Analyst demand reflects remote jobs open across the country without a city-level filter, matching Bangalore at the country level. Across the 30 days window, 32 relevant postings were collected from 31 distinct employers. Hiring activity remains active with 14 postings published in the last 14 days.",
+  "insights": [
+    {
+      "key": "demand",
+      "text": "Employer demand includes 32 relevant postings across 31 distinct employers, led by Fusemachines with 2 postings. Within the last 14 days, 14 postings were published, representing 44% of total demand.",
+      "confidence": "High",
+      "confidence_reason": "32 supporting postings (>= 30) and consistent",
+      "posting_count": 32,
+      "evidence_ids": [
+        "vodafone/jobs/data-analyst-power-bi-vois",
+        "spreetail-inc/jobs/senior-data-analyst-transportation",
+        "learntastic/jobs/data-analytics-specialist",
+        "highlevel/jobs/sr-gtm-insights-analyst",
+        "centurylink/jobs/software-development-consultant-i-home-in-560094",
+        "fusemachines/jobs/data-analyst-looker",
+        "fusemachines/jobs/senior-data-analyst-power-bi",
+        "vivantify-technology-solutions-india-pvt-ltd/jobs/senior-specialist-business-analysis",
+        "vrinda-international/jobs/business-intelligence-bi-specialist",
+        "mashreq/jobs/lead-analyst-analytics",
+        "gusti-leder-gmbh/jobs/bi-analyst-bi-developer-power-bi-sql-dax-remote-india",
+        "vertex-inc/jobs/gtm-intelligence-data-analyst",
+        "eversana/jobs/data-analyst",
+        "yum-brands/jobs/business-intelligence-analyst-i",
+        "kfc-global-careers/jobs/business-intelligence-analyst-i",
+        "pizza-hut/jobs/business-intelligence-analyst-i",
+        "together-light-inc/jobs/marketing-data-analyst-project-coordinator",
+        "hyre/jobs/automations-data-analytics-specialist-7386483940",
+        "aqilea/jobs/senior-data-analyst",
+        "proof-of-skill/jobs/data-analyst",
+        "fountain-forward/jobs/bi-analyst",
+        "pharmaforceiq/jobs/data-analyst-5281474080",
+        "photon-interactive-uk-limited/jobs/data-analyst_offshore",
+        "lukka/jobs/blockchain-data-analyst-researcher",
+        "sapsol-technologies-inc/jobs/data-analytics-expert"
+      ]
+    },
+    {
+      "key": "compensation",
+      "text": "Based strictly on employer-stated pay across 6 postings with a 19% disclosure rate, the annual median salary is INR 841275. The 25th percentile salary is INR 725638 and the 75th percentile salary is INR 850000.",
+      "confidence": "Low",
+      "confidence_reason": "only 6 supporting postings (< 10)",
+      "posting_count": 6,
+      "evidence_ids": [
+        "gusti-leder-gmbh/jobs/bi-analyst-bi-developer-power-bi-sql-dax-remote-india",
+        "vertex-inc/jobs/gtm-intelligence-data-analyst",
+        "eversana/jobs/data-analyst",
+        "pharmaforceiq/jobs/data-analyst-5281474080",
+        "peakflo/jobs/data-analyst-remote-india",
+        "porch-group/jobs/insurance-data-analyst-hoa"
+      ]
+    },
+    {
+      "key": "skills",
+      "text": "Extracted from full posting text that may be shortened, top required skills are Power BI in 8 postings (25%), SQL in 7 postings (22%), and Data Visualization in 6 postings (19%).",
+      "confidence": "Medium",
+      "confidence_reason": "20 supporting postings (10-29)",
+      "posting_count": 20,
+      "evidence_ids": [
+        "vodafone/jobs/data-analyst-power-bi-vois",
+        "centurylink/jobs/software-development-consultant-i-home-in-560094",
+        "fusemachines/jobs/senior-data-analyst-power-bi",
+        "vivantify-technology-solutions-india-pvt-ltd/jobs/senior-specialist-business-analysis",
+        "gusti-leder-gmbh/jobs/bi-analyst-bi-developer-power-bi-sql-dax-remote-india",
+        "photon-interactive-uk-limited/jobs/data-analyst_offshore",
+        "sapsol-technologies-inc/jobs/data-analytics-expert",
+        "jobskeyconsultancy/jobs/senior-powerbi-specialist",
+        "proof-of-skill/jobs/data-analyst",
+        "marktine-technology-solutions-pvt-ltd/jobs/data-analyst-tableau-developer",
+        "spreetail-inc/jobs/senior-data-analyst-transportation",
+        "hyre/jobs/automations-data-analytics-specialist-7386483940",
+        "connexr-solutions/jobs/senior-data-analyst"
+      ]
+    },
+    {
+      "key": "outlook",
+      "text": "This demand-based estimate rates the hiring outlook as Competitive, driven by 32 relevant postings and 31 distinct employers reflecting market demand rather than candidate supply.",
+      "confidence": "Medium",
+      "confidence_reason": "demand-based estimate; candidate supply is not observed",
+      "posting_count": 32,
+      "evidence_ids": [
+        "vodafone/jobs/data-analyst-power-bi-vois",
+        "spreetail-inc/jobs/senior-data-analyst-transportation",
+        "learntastic/jobs/data-analytics-specialist",
+        "highlevel/jobs/sr-gtm-insights-analyst",
+        "centurylink/jobs/software-development-consultant-i-home-in-560094",
+        "fusemachines/jobs/data-analyst-looker",
+        "fusemachines/jobs/senior-data-analyst-power-bi",
+        "vivantify-technology-solutions-india-pvt-ltd/jobs/senior-specialist-business-analysis",
+        "vrinda-international/jobs/business-intelligence-bi-specialist",
+        "mashreq/jobs/lead-analyst-analytics",
+        "gusti-leder-gmbh/jobs/bi-analyst-bi-developer-power-bi-sql-dax-remote-india",
+        "vertex-inc/jobs/gtm-intelligence-data-analyst",
+        "eversana/jobs/data-analyst",
+        "yum-brands/jobs/business-intelligence-analyst-i",
+        "kfc-global-careers/jobs/business-intelligence-analyst-i",
+        "pizza-hut/jobs/business-intelligence-analyst-i",
+        "together-light-inc/jobs/marketing-data-analyst-project-coordinator",
+        "hyre/jobs/automations-data-analytics-specialist-7386483940",
+        "aqilea/jobs/senior-data-analyst",
+        "proof-of-skill/jobs/data-analyst",
+        "fountain-forward/jobs/bi-analyst",
+        "pharmaforceiq/jobs/data-analyst-5281474080",
+        "photon-interactive-uk-limited/jobs/data-analyst_offshore",
+        "lukka/jobs/blockchain-data-analyst-researcher",
+        "sapsol-technologies-inc/jobs/data-analytics-expert"
+      ]
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "Data Analyst",
+    "salary_band": {
+      "currency": "INR",
+      "period": "annual",
+      "p25": 725638.0,
+      "median": 841275.0,
+      "p75": 850000.0,
+      "postings_used": 6
+    },
+    "salary_band_note": "",
+    "top_skills": [
+      "Power BI",
+      "SQL",
+      "Data Visualization",
+      "DAX",
+      "Excel"
+    ],
+    "job_ad_opening": "We are seeking a talented Data Analyst skilled in Power BI, SQL, and Data Visualization to help unlock key business insights. In this role, you will build dashboards and analyze critical datasets to support data-driven decision-making across teams. If you excel at data modeling and reporting, we invite you to apply."
+  },
+  "outlook": {
+    "label": "Competitive",
+    "reason": "The market is rated Competitive based on 32 relevant postings and 31 distinct employers.",
+    "basis": "Demand-based estimate from job postings; it does not measure candidate supply.",
+    "confidence": "Medium"
+  },
+  "run_notes": {
+    "questions_asked": [],
+    "answers_given": [],
+    "assumptions": [
+      "Data source Himalayas lists remote jobs by the country a candidate may work from and has no city filter, so 'Bangalore' was searched as remote jobs open to candidates in IN."
+    ],
+    "postings_fetched": 177,
+    "postings_after_dedupe": 176,
+    "postings_relevant": 32,
+    "api_total_matches": 299,
+    "retries": [],
+    "tool_calls": 10,
+    "cache_hits": 10,
+    "errors": [],
+    "verification": "[verify] passed: all numbers and keys trace to computed statistics",
+    "used_template_text": false
+  },
+  "evidence": {
+    "vodafone/jobs/data-analyst-power-bi-vois": {
+      "title": "Data Analyst - Power BI - VOIS",
+      "company": "Vodafone",
+      "url": "https://himalayas.app/companies/vodafone/jobs/data-analyst-power-bi-vois?utm_source=api"
+    },
+    "spreetail-inc/jobs/senior-data-analyst-transportation": {
+      "title": "Senior Data Analyst, Transportation",
+      "company": "Spreetail Inc.",
+      "url": "https://himalayas.app/companies/spreetail-inc/jobs/senior-data-analyst-transportation?utm_source=api"
+    },
+    "learntastic/jobs/data-analytics-specialist": {
+      "title": "Data Analytics Specialist",
+      "company": "Learntastic",
+      "url": "https://himalayas.app/companies/learntastic/jobs/data-analytics-specialist?utm_source=api"
+    },
+    "highlevel/jobs/sr-gtm-insights-analyst": {
+      "title": "Sr. GTM Insights Analyst",
+      "company": "HighLevel",
+      "url": "https://himalayas.app/companies/highlevel/jobs/sr-gtm-insights-analyst?utm_source=api"
+    },
+    "centurylink/jobs/software-development-consultant-i-home-in-560094": {
+      "title": "SOFTWARE DEVELOPMENT CONSULTANT I (HOME, IN, 560094)",
+      "company": "CenturyLink",
+      "url": "https://himalayas.app/companies/centurylink/jobs/software-development-consultant-i-home-in-560094?utm_source=api"
+    },
+    "fusemachines/jobs/data-analyst-looker": {
+      "title": "Data Analyst - Looker",
+      "company": "Fusemachines",
+      "url": "https://himalayas.app/companies/fusemachines/jobs/data-analyst-looker?utm_source=api"
+    },
+    "fusemachines/jobs/senior-data-analyst-power-bi": {
+      "title": "Senior Data Analyst (Power BI)",
+      "company": "Fusemachines",
+      "url": "https://himalayas.app/companies/fusemachines/jobs/senior-data-analyst-power-bi?utm_source=api"
+    },
+    "vivantify-technology-solutions-india-pvt-ltd/jobs/senior-specialist-business-analysis": {
+      "title": "Senior Specialist - Business Analysis",
+      "company": "Vivantify Technology Solutions India Pvt. Ltd.",
+      "url": "https://himalayas.app/companies/vivantify-technology-solutions-india-pvt-ltd/jobs/senior-specialist-business-analysis?utm_source=api"
+    },
+    "vrinda-international/jobs/business-intelligence-bi-specialist": {
+      "title": "Business Intelligence (BI) Specialist",
+      "company": "Vrinda International",
+      "url": "https://himalayas.app/companies/vrinda-international/jobs/business-intelligence-bi-specialist?utm_source=api"
+    },
+    "mashreq/jobs/lead-analyst-analytics": {
+      "title": "Lead Analyst-Analytics",
+      "company": "Mashreq",
+      "url": "https://himalayas.app/companies/mashreq/jobs/lead-analyst-analytics?utm_source=api"
+    },
+    "gusti-leder-gmbh/jobs/bi-analyst-bi-developer-power-bi-sql-dax-remote-india": {
+      "title": "BI Analyst / BI Developer – Power BI, SQL & DAX (Remote, India)",
+      "company": "Gusti Leder GmbH",
+      "url": "https://himalayas.app/companies/gusti-leder-gmbh/jobs/bi-analyst-bi-developer-power-bi-sql-dax-remote-india?utm_source=api"
+    },
+    "vertex-inc/jobs/gtm-intelligence-data-analyst": {
+      "title": "GTM Intelligence & Data Analyst",
+      "company": "Vertex Inc.",
+      "url": "https://himalayas.app/companies/vertex-inc/jobs/gtm-intelligence-data-analyst?utm_source=api"
+    },
+    "eversana/jobs/data-analyst": {
+      "title": "Data Analyst",
+      "company": "EVERSANA",
+      "url": "https://himalayas.app/companies/eversana/jobs/data-analyst?utm_source=api"
+    },
+    "yum-brands/jobs/business-intelligence-analyst-i": {
+      "title": "Business Intelligence Analyst I",
+      "company": "Yum! Brands",
+      "url": "https://himalayas.app/companies/yum-brands/jobs/business-intelligence-analyst-i?utm_source=api"
+    },
+    "kfc-global-careers/jobs/business-intelligence-analyst-i": {
+      "title": "Business Intelligence Analyst I",
+      "company": "KFC Global Careers",
+      "url": "https://himalayas.app/companies/kfc-global-careers/jobs/business-intelligence-analyst-i?utm_source=api"
+    },
+    "pizza-hut/jobs/business-intelligence-analyst-i": {
+      "title": "Business Intelligence Analyst I",
+      "company": "Pizza Hut",
+      "url": "https://himalayas.app/companies/pizza-hut/jobs/business-intelligence-analyst-i?utm_source=api"
+    },
+    "together-light-inc/jobs/marketing-data-analyst-project-coordinator": {
+      "title": "Marketing Data Analyst & Project Coordinator",
+      "company": "Together Light Inc",
+      "url": "https://himalayas.app/companies/together-light-inc/jobs/marketing-data-analyst-project-coordinator?utm_source=api"
+    },
+    "hyre/jobs/automations-data-analytics-specialist-7386483940": {
+      "title": "Automations & Data Analytics Specialist",
+      "company": "Hyre",
+      "url": "https://himalayas.app/companies/hyre/jobs/automations-data-analytics-specialist-7386483940?utm_source=api"
+    },
+    "aqilea/jobs/senior-data-analyst": {
+      "title": "Senior Data Analyst",
+      "company": "Aqilea",
+      "url": "https://himalayas.app/companies/aqilea/jobs/senior-data-analyst?utm_source=api"
+    },
+    "proof-of-skill/jobs/data-analyst": {
+      "title": "Data Analyst",
+      "company": "Proof of Skill",
+      "url": "https://himalayas.app/companies/proof-of-skill/jobs/data-analyst?utm_source=api"
+    },
+    "fountain-forward/jobs/bi-analyst": {
+      "title": "BI Analyst",
+      "company": "Fountain Forward",
+      "url": "https://himalayas.app/companies/fountain-forward/jobs/bi-analyst?utm_source=api"
+    },
+    "pharmaforceiq/jobs/data-analyst-5281474080": {
+      "title": "Data Analyst",
+      "company": "PharmaForceIQ",
+      "url": "https://himalayas.app/companies/pharmaforceiq/jobs/data-analyst-5281474080?utm_source=api"
+    },
+    "photon-interactive-uk-limited/jobs/data-analyst_offshore": {
+      "title": "Data Analyst_Offshore",
+      "company": "Photon Interactive UK Limited",
+      "url": "https://himalayas.app/companies/photon-interactive-uk-limited/jobs/data-analyst_offshore?utm_source=api"
+    },
+    "lukka/jobs/blockchain-data-analyst-researcher": {
+      "title": "Blockchain Data Analyst & Researcher",
+      "company": "Lukka",
+      "url": "https://himalayas.app/companies/lukka/jobs/blockchain-data-analyst-researcher?utm_source=api"
+    },
+    "sapsol-technologies-inc/jobs/data-analytics-expert": {
+      "title": "Data Analytics Expert",
+      "company": "SAPSOL Technologies Inc.",
+      "url": "https://himalayas.app/companies/sapsol-technologies-inc/jobs/data-analytics-expert?utm_source=api"
+    },
+    "peakflo/jobs/data-analyst-remote-india": {
+      "title": "Data Analyst (Remote, India)",
+      "company": "Peakflo",
+      "url": "https://himalayas.app/companies/peakflo/jobs/data-analyst-remote-india?utm_source=api"
+    },
+    "porch-group/jobs/insurance-data-analyst-hoa": {
+      "title": "Insurance Data Analyst, HOA",
+      "company": "Porch Group",
+      "url": "https://himalayas.app/companies/porch-group/jobs/insurance-data-analyst-hoa?utm_source=api"
+    },
+    "jobskeyconsultancy/jobs/senior-powerbi-specialist": {
+      "title": "Senior PowerBI Specialist",
+      "company": "Jobskey Consultancy",
+      "url": "https://himalayas.app/companies/jobskeyconsultancy/jobs/senior-powerbi-specialist?utm_source=api"
+    },
+    "marktine-technology-solutions-pvt-ltd/jobs/data-analyst-tableau-developer": {
+      "title": "Data Analyst(Tableau Developer)",
+      "company": "Marktine Technology Solutions Pvt Ltd",
+      "url": "https://himalayas.app/companies/marktine-technology-solutions-pvt-ltd/jobs/data-analyst-tableau-developer?utm_source=api"
+    },
+    "connexr-solutions/jobs/senior-data-analyst": {
+      "title": "Senior Data Analyst",
+      "company": "ConnexR Solutions",
+      "url": "https://himalayas.app/companies/connexr-solutions/jobs/senior-data-analyst?utm_source=api"
+    }
+  },
+  "limitations": [
+    "Skills are counted from the posting text returned by the jobs API (long ads may be shortened), so counts can be lower bounds.",
+    "Salary statistics use only employer-stated pay (predicted salaries are excluded); many postings do not disclose pay. Hourly and monthly amounts are converted to annual; amounts quoted in another currency are excluded, never converted.",
+    "Postings measure employer demand, not candidate supply; the hiring outlook is a demand-based estimate.",
+    "Single data source (Himalayas): Remote jobs by country eligibility; no city-level filter. Assessment prototype; check the source's terms before production use."
+  ],
+  "attribution": "Job data from Himalayas (https://himalayas.app). Links open the original postings on Himalayas."
+}

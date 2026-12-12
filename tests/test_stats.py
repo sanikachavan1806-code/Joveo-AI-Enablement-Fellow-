@@ -150,3 +150,23 @@ def test_checker_blocks_invented_numbers_and_accepts_real_ones():
 def test_template_text_always_passes_checker():
     f = _facts()
     assert check_text(template_text(f), f) == []
+
+
+# ------------------------------------------------- source-provided currency / period
+def test_period_is_used_and_other_currencies_are_excluded_not_converted():
+    inr = [P(i, lo=900000, hi=900000, salary_currency="INR", salary_period="annual") for i in range(5)]
+    usd = [P(10 + i, lo=50, hi=50, salary_currency="USD", salary_period="hourly") for i in range(3)]
+    s = stats.salary_stats(inr + usd, "INR")
+    assert s["used"] == 5 and s["other_currency_excluded"] == 3 and s["band"]["median"] == 900000
+
+
+def test_monthly_period_converted_to_annual():
+    posts = [P(i, lo=5000, hi=5000, salary_currency="USD", salary_period="monthly") for i in range(5)]
+    s = stats.salary_stats(posts, "USD")
+    assert s["band"]["median"] == 60000 and s["hourly_converted"] == 5
+
+
+def test_no_band_reason_mentions_excluded_currencies():
+    posts = [P(i, lo=50, hi=50, salary_currency="USD", salary_period="hourly") for i in range(6)]
+    s = stats.salary_stats(posts, "INR")
+    assert s["band"] is None and "excluded" in s["reason"]

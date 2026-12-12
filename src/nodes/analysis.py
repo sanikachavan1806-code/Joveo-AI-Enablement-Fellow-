@@ -31,7 +31,7 @@ def fan_out_skills(state: AgentState) -> list[Send]:
 def extract_skills(payload: dict) -> dict:
     """Worker: LLM extracts skills for one batch. On failure falls back to the keyword vocabulary."""
     batch = payload["batch"]
-    listing = "\n\n".join(f"id={p['id']}\ntitle={p['title']}\ntext={p['description'][:700]}" for p in batch)
+    listing = "\n\n".join(f"id={p['id']}\ntitle={p['title']}\ntext={p['description'][:config.SKILL_TEXT_CHARS]}" for p in batch)
     try:
         out = call_structured(SkillBatch, [SystemMessage(content=SKILLS_SYSTEM), HumanMessage(content=listing)])
         skills = {it.id: it.skills for it in out.items if it.id in {p["id"] for p in batch}}
@@ -54,7 +54,7 @@ def compute_stats(state: AgentState) -> dict:
     rel = _relevant(state)
     by_id = {p["id"]: p for p in rel}
     plan, n = state["plan"], len(rel)
-    currency = config.SUPPORTED_COUNTRIES.get(state["country"], "USD")
+    currency = config.currency_for(state["country"]) or "USD"   # one reporting currency per brief
 
     demand = stats.demand_stats(rel)
     sal = stats.salary_stats(rel, currency)
@@ -86,7 +86,7 @@ def compute_stats(state: AgentState) -> dict:
     for s, _ in top[:5]:
         sk_ids += [i for i in sk["evidence"][s] if i not in sk_ids]
     with_skills = sum(1 for _ in {i for ids in sk["evidence"].values() for i in ids})
-    c, why = stats.confidence_for(with_skills, consistent=True, snippet_based=True)
+    c, why = stats.confidence_for(with_skills, consistent=True, snippet_based=not config.source_info()["full_text"])
     if "keyword" in methods:
         why += "; some batches used keyword matching because the model output was unusable"
     specs.append({"key": "skills", "confidence": c, "confidence_reason": why, "posting_count": with_skills,
@@ -106,9 +106,15 @@ def compute_stats(state: AgentState) -> dict:
         "salary": {"currency": currency, "period": "annual", "band": sal["band"], "postings_used": sal["used"],
                    "disclosed": sal["disclosed"], "disclosure_rate_pct": _pct(sal["disclosure_rate"]),
                    "predicted_ignored": sal["predicted_ignored"], "hourly_converted": sal["hourly_converted"],
+                   "other_currency_excluded": sal["other_currency_excluded"],
                    "no_band_reason": sal["reason"]},
-        "skills": {"postings_analysed": analysed, "top": skills_facts, "text_source": "truncated posting snippets"},
+        "skills": {"postings_analysed": analysed, "top": skills_facts, "text_source": ("full posting text (long ads may be shortened)" if config.source_info()["full_text"]
+                                                             else "truncated posting snippets")},
         "outlook": {"label": outlook["label"], "drivers": outlook["drivers"]},
+        "definitions": {"recent_window_days": config.RECENCY_DAYS, "band_low_percentile": 25, "band_median_percentile": 50,
+                        "band_high_percentile": 75, "min_postings_for_salary_band": config.MIN_SALARIES},
+        "data_scope": (f"{config.source_info()['name']}: {config.source_info()['scope']}. The location was matched at "
+                       f"country level." if config.jobs_source() == "himalayas" else ""),
     }
     all_stats = {"demand": demand, "salary": {k: v for k, v in sal.items() if k != "used_ids"},
                  "skills": {"ranked": top, "analysed": analysed}, "outlook": outlook}

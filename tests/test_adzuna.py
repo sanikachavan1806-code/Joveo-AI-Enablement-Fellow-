@@ -3,6 +3,8 @@ import pytest
 import requests
 
 import src.tools.adzuna as adzuna
+import src.tools.http as http
+import src.tools.jobs as jobs
 
 
 class Resp:
@@ -27,11 +29,12 @@ def env(monkeypatch, tmp_path):
     monkeypatch.setenv("ADZUNA_APP_KEY", "key")
     monkeypatch.setenv("CACHE_DIR", str(tmp_path))
     monkeypatch.setenv("JOBS_MODE", "live")
-    monkeypatch.setattr(adzuna.time, "sleep", lambda s: None)
+    monkeypatch.setattr(http.time, "sleep", lambda s: None)
+    monkeypatch.setenv("JOBS_SOURCE", "adzuna")
 
 
 def test_normalisation_and_predicted_flag(monkeypatch):
-    monkeypatch.setattr(adzuna.requests, "get", lambda *a, **k: Resp(200, RAW))
+    monkeypatch.setattr(http.requests, "get", lambda *a, **k: Resp(200, RAW))
     r = adzuna.fetch_page("us", "data analyst", "Austin")
     assert r["count"] == 1234 and len(r["postings"]) == 2          # item without id dropped
     assert r["postings"][0]["salary_is_predicted"] is False
@@ -40,15 +43,15 @@ def test_normalisation_and_predicted_flag(monkeypatch):
 
 def test_backoff_on_429_then_success(monkeypatch):
     seq = iter([Resp(429), Resp(503), Resp(200, RAW)])
-    monkeypatch.setattr(adzuna.requests, "get", lambda *a, **k: next(seq))
+    monkeypatch.setattr(http.requests, "get", lambda *a, **k: next(seq))
     assert adzuna.fetch_page("us", "x")["count"] == 1234
 
 
 def test_gives_up_after_max_attempts_and_tool_returns_error_dict(monkeypatch):
     calls = []
-    monkeypatch.setattr(adzuna.requests, "get", lambda *a, **k: calls.append(1) or Resp(429))
-    res = adzuna.search_jobs.invoke({"country": "us", "title": "x"})
-    assert "error" in res and len(calls) == adzuna.config.HTTP_MAX_ATTEMPTS
+    monkeypatch.setattr(http.requests, "get", lambda *a, **k: calls.append(1) or Resp(429))
+    res = jobs.search_jobs.invoke({"country": "us", "title": "x"})
+    assert "error" in res and len(calls) == http.config.HTTP_MAX_ATTEMPTS
 
 
 def test_timeout_is_retried(monkeypatch):
@@ -58,31 +61,31 @@ def test_timeout_is_retried(monkeypatch):
         if isinstance(v, Exception):
             raise v
         return v
-    monkeypatch.setattr(adzuna.requests, "get", get)
+    monkeypatch.setattr(http.requests, "get", get)
     assert adzuna.fetch_page("us", "x")["count"] == 1234
 
 
 def test_unsupported_country_and_bad_credentials(monkeypatch):
-    with pytest.raises(adzuna.JobsAPIError, match="not supported"):
+    with pytest.raises(http.JobsAPIError, match="not supported"):
         adzuna.fetch_page("zz", "x")
-    monkeypatch.setattr(adzuna.requests, "get", lambda *a, **k: Resp(401))
-    with pytest.raises(adzuna.JobsAPIError, match="credentials"):
+    monkeypatch.setattr(http.requests, "get", lambda *a, **k: Resp(401))
+    with pytest.raises(http.JobsAPIError, match="credentials|blocked"):
         adzuna.fetch_page("us", "x")
 
 
 def test_cache_hit_avoids_network_and_replay_mode_works_offline(monkeypatch):
-    monkeypatch.setattr(adzuna.requests, "get", lambda *a, **k: Resp(200, RAW))
+    monkeypatch.setattr(http.requests, "get", lambda *a, **k: Resp(200, RAW))
     assert adzuna.fetch_page("us", "x", page=1)["from_cache"] is False
     def boom(*a, **k): raise AssertionError("network used")
-    monkeypatch.setattr(adzuna.requests, "get", boom)
+    monkeypatch.setattr(http.requests, "get", boom)
     assert adzuna.fetch_page("us", "x", page=1)["from_cache"] is True
     monkeypatch.setenv("JOBS_MODE", "replay")
     assert adzuna.fetch_page("us", "x", page=1)["from_cache"] is True
-    with pytest.raises(adzuna.JobsAPIError, match="Replay mode"):
+    with pytest.raises(http.JobsAPIError, match="Replay mode"):
         adzuna.fetch_page("us", "never cached")
 
 
 def test_missing_keys_give_clear_error(monkeypatch):
     monkeypatch.delenv("ADZUNA_APP_ID")
-    with pytest.raises(adzuna.JobsAPIError, match="not set"):
+    with pytest.raises(http.JobsAPIError, match="not set"):
         adzuna.fetch_page("us", "x")

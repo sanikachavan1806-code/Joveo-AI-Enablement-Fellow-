@@ -1,0 +1,10 @@
+[intake] request: 'Data Analyst, Bangalore'
+[assess_request] clear: skipping the pause
+[plan_search] titles=['Data Analyst', 'Data Analytics Specialist', 'Business Intelligence Analyst'] location='Bangalore' days=30 country=in
+[fetch_postings] 10 search_jobs call(s), 177 postings fetched so far, API reports ~299 total matches, 0 error(s)
+[filter_postings] 177 fetched -> 176 after dedupe (removed 0 by id, 1 by company+title+location) -> 32 relevant
+[prepare_analysis] 32 relevant postings -> 2 parallel skill batch(es) of up to 25
+[compute_stats] 32 postings; salaries used=6/6 disclosed; top skills=['Power BI', 'SQL', 'Data Visualization', 'DAX', 'Excel']; outlook=Competitive
+[write_brief] attempt 1: model text
+[verify] passed: all numbers and keys trace to computed statistics
+[finalize] brief status=ok

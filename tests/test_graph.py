@@ -9,7 +9,8 @@ import src.nodes.analysis as analysis
 import src.nodes.brief as brief_mod
 import src.nodes.intake as intake_mod
 import src.nodes.search as search_mod
-import src.tools.adzuna as adzuna
+import src.tools.jobs as jobs
+from src.tools.http import JobsAPIError
 from src import config
 from src.graph import build_graph
 from src.llm import StructuredOutputError
@@ -30,6 +31,7 @@ def make_postings(n, prefix="t", with_salary=True, bad_every=0):
                     "description": "Looking for SQL, Python and Power BI skills. Postgres a plus.",
                     "salary_min": 800000 + i * 1000 if with_salary else None,
                     "salary_max": 1000000 + i * 1000 if with_salary else None,
+                    "salary_currency": "INR" if with_salary else None, "salary_period": "annual" if with_salary else None,
                     "salary_is_predicted": False})
     return out
 
@@ -86,14 +88,15 @@ def fake(monkeypatch):
     def fetch_page(country, title, location="", max_days_old=30, page=1):
         state["calls"].append((country, title, location, max_days_old, page))
         if state.get("error"):
-            raise adzuna.JobsAPIError(state["error"])
+            raise JobsAPIError(state["error"])
         data = state["pages"].get(page, [])
-        return {"count": sum(len(v) for v in state["pages"].values()), "postings": data, "from_cache": False}
+        return {"count": sum(len(v) for v in state["pages"].values()), "postings": data, "has_more": page in state["pages"] and (page + 1) in state["pages"], "from_cache": False}
 
+    monkeypatch.setenv("JOBS_SOURCE", "himalayas")
     for mod in (intake_mod, search_mod, analysis, brief_mod):
         monkeypatch.setattr(mod, "call_structured", structured)
     monkeypatch.setattr(search_mod, "get_llm", lambda: FakeLLM())
-    monkeypatch.setattr(adzuna, "fetch_page", fetch_page)
+    monkeypatch.setattr(jobs, "fetch_page", fetch_page)
     return state
 
 
@@ -112,10 +115,10 @@ def test_clear_request_goes_straight_through(fake):
     assert {i["key"] for i in b["insights"]} == {"demand", "compensation", "skills", "outlook"}
     assert all(i["confidence"] in ("High", "Medium", "Low") for i in b["insights"])
     sk = next(i for i in b["insights"] if i["key"] == "skills")
-    assert sk["confidence"] != "High"                      # snippet-based skills are capped
+    assert sk["confidence"] == "High"                      # Himalayas gives full text: not capped
     assert "Kubernetes" not in result["brief_md"]          # hallucinated skill dropped
     assert b["recommendations"]["salary_band"]["currency"] == "INR"
-    assert "Adzuna" in result["brief_md"] and b["evidence"]
+    assert "Himalayas" in result["brief_md"] and b["evidence"]
 
 
 def test_ambiguous_request_pauses_then_resumes_on_same_thread(fake):
@@ -182,7 +185,7 @@ def test_invented_numbers_are_caught_retry_then_template(fake):
 
 
 def test_api_down_returns_insufficient_data_not_a_crash(fake):
-    fake["error"] = "Adzuna unavailable after 4 attempts (HTTP 429)"
+    fake["error"] = "Himalayas unavailable after 4 attempts (HTTP 429)"
     result, _ = run("Data Analyst, Bangalore")
     b = result["brief"]
     assert b["status"] == "insufficient_data" and "could not be reached" in b["summary"]
@@ -197,7 +200,7 @@ def test_unsupported_country_stops_cleanly(fake):
     def zz(schema, messages):
         out = orig(schema, messages)
         if schema is RequestAssessment:
-            out.country = "zz"
+            out.country = "zzz"
         return out
     m.call_structured = zz
     try:
@@ -223,3 +226,15 @@ def test_preferences_are_remembered_across_runs(fake):
     drive(app, "Data Analyst, Bangalore", lambda p: True, currency="USD", user_id="u1")
     result, _ = drive(app, "Data Analyst, Bangalore", lambda p: True, user_id="u1")
     assert result["currency"] == "USD" and any("remembered currency" in a for a in result["assumptions"])
+
+
+def test_definitions_are_available_to_the_writer_and_checker(fake):
+    fake["pages"] = {1: make_postings(50, "a")}
+    result, _ = run("Data Analyst, Bangalore")
+    d = result["facts"]["definitions"]
+    assert d["recent_window_days"] == 14 and d["band_low_percentile"] == 25 and d["band_high_percentile"] == 75
+    from src.nodes.brief import check_text
+    from src.models import BriefText
+    t = BriefText(summary="Posted in the last 14 days; 25th to 75th percentile.", insights=[{"key": k, "text": "ok"} for k in ("demand", "compensation", "skills", "outlook")],
+                  recommended_title="Data Analyst", outlook_reason="x", job_ad_opening="y")
+    assert check_text(t, result["facts"]) == []

@@ -7,7 +7,7 @@ from langchain_core.messages import HumanMessage, SystemMessage
 
 import src.bob_llm as bob
 from src.models import Judgement, RelevanceBatch
-from src.tools.adzuna import search_jobs
+from src.tools.jobs import search_jobs
 
 
 def fake_run(reply, status="success", code=0, record=None):

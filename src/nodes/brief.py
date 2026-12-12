@@ -41,7 +41,7 @@ def template_text(facts: dict) -> BriefText:
         insights=[
             {"key": "demand", "text": f"{d['relevant']} relevant postings from {d['distinct_employers']} employers; top hirers: {emp}.{age}"},
             {"key": "compensation", "text": pay},
-            {"key": "skills", "text": (f"Most requested skills (counted once per posting, from truncated snippets): "
+            {"key": "skills", "text": (f"Most requested skills (counted once per posting, from the posting text): "
                                         + (", ".join(f"{x['skill']} ({x['postings']} postings)" for x in k["top"][:5]) or "none found") + ".")},
             {"key": "outlook", "text": f"Demand-based estimate: {o['label']}. " + "; ".join(o["drivers"]) + "."},
         ],
@@ -128,21 +128,29 @@ def verify(state: AgentState) -> dict:
     if not issues:
         return {"verify_issues": [], **log("verify", "passed: all numbers and keys trace to computed statistics")}
     if state.get("brief_attempts", 0) < 2 and not state.get("used_template"):
-        return {"verify_issues": issues, **log("verify", f"failed ({len(issues)} issue(s)); retrying the writer once")}
+        where = ", ".join(i.split(":")[0] for i in issues)
+        return {"verify_issues": issues, **log("verify", f"failed ({len(issues)} issue(s) in {where}); retrying the writer once")}
     return {"brief_text": template_text(facts).model_dump(), "used_template": True, "verify_issues": [],
-            **log("verify", f"failed again after one retry ({len(issues)} issue(s)); replaced with deterministic template text")}
+            **log("verify", f"failed again after one retry ({len(issues)} issue(s) in {', '.join(i.split(':')[0] for i in issues)}); "
+                              f"replaced with deterministic template text")}
 
 
 def route_after_verify(state: AgentState) -> str:
     return "write_brief" if state.get("verify_issues") else "finalize"
 
 
-LIMITATIONS = [
-    "Skills are counted from truncated description snippets returned by the jobs API, so counts are lower bounds.",
-    "Salary statistics use only employer-stated pay (predicted salaries are excluded); many postings do not disclose pay.",
-    "Postings measure employer demand, not candidate supply; the hiring outlook is a demand-based estimate.",
-    "Single data source (Adzuna): coverage varies by country and city. Assessment prototype; production use needs an Adzuna licence.",
-]
+def limitations() -> list[str]:
+    info = config.source_info()
+    skills = ("Skills are counted from the posting text returned by the jobs API (long ads may be shortened), "
+              "so counts can be lower bounds." if info["full_text"] else
+              "Skills are counted from truncated description snippets returned by the jobs API, so counts are lower bounds.")
+    return [
+        skills,
+        "Salary statistics use only employer-stated pay (predicted salaries are excluded); many postings do not disclose pay. "
+        "Hourly and monthly amounts are converted to annual; amounts quoted in another currency are excluded, never converted.",
+        "Postings measure employer demand, not candidate supply; the hiring outlook is a demand-based estimate.",
+        f"Single data source ({info['name']}): {info['scope']}. Assessment prototype; check the source's terms before production use.",
+    ]
 
 
 def _notes(state: AgentState) -> RunNotes:
@@ -162,14 +170,14 @@ def finalize(state: AgentState, *, store: BaseStore) -> dict:
     notes = _notes(state)
     base = dict(generated_at=datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
                 role=state.get("role") or state.get("raw_request", ""), location=state.get("location") or "",
-                country=state.get("country") or "", run_notes=notes, attribution=config.ATTRIBUTION)
+                country=state.get("country") or "", run_notes=notes, attribution=config.source_info()["attribution"])
     if state.get("stop_reason") or not state.get("brief_text"):
         n = len(state.get("relevant_ids", []))
         why = state.get("stop_reason") or (
             f"Only {n} relevant posting(s) were found after {state.get('retries', 0)} broadening retries "
             f"(minimum {config.MIN_BRIEF_POSTINGS} needed for any statistics).")
         brief = MarketBrief(status="insufficient_data", summary=f"Insufficient data to produce a market brief. {why}",
-                            limitations=LIMITATIONS, **base)
+                            limitations=limitations(), **base)
     else:
         text, facts, specs = BriefText.model_validate(state["brief_text"]), state["facts"], state["insight_specs"]
         texts = {i.key: i.text for i in text.insights}
@@ -182,10 +190,10 @@ def finalize(state: AgentState, *, store: BaseStore) -> dict:
         out = state["stats"]["outlook"]
         by_id = {p["id"]: p for p in state.get("postings", [])}
         ev_ids = list(dict.fromkeys(i for s in specs for i in s["evidence_ids"]))
-        limits = list(LIMITATIONS)
+        limits = limitations()
         if state.get("currency") and state["currency"].upper() != sal["currency"]:
             limits.append(f"Requested currency {state['currency'].upper()} was not applied: figures are in {sal['currency']} "
-                          f"(no currency conversion is performed).")
+                          f"(the currency of {state.get('country', '').upper()}).")
         if state.get("retries"):
             limits.append("The search was broadened to reach enough postings: " + " ".join(state.get("retry_log", [])))
         if notes.postings_relevant < config.MIN_RELEVANT:

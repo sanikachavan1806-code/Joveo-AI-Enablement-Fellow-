@@ -10,7 +10,7 @@ from src.llm import StructuredOutputError, call_structured, get_llm
 from src.models import RelevanceBatch, SearchPlanDraft
 from src.prompts import FETCH_SYSTEM, PLAN_SYSTEM, RELEVANCE_SYSTEM
 from src.state import AgentState, log
-from src.tools.adzuna import search_jobs
+from src.tools.jobs import search_jobs
 
 
 # --------------------------------------------------------------------- plan
@@ -21,9 +21,9 @@ def plan_search(state: AgentState) -> dict:
     if not country:
         country = config.default_country()
         assumptions.append(f"Country not stated; assumed '{country}'")
-    if country not in config.SUPPORTED_COUNTRIES:
-        reason = (f"Country '{country}' is not supported by the Adzuna API. "
-                  f"Supported: {', '.join(sorted(config.SUPPORTED_COUNTRIES))}.")
+    if not config.country_supported(country):
+        reason = (f"Country '{country}' is not supported by the {config.source_info()['name']} jobs API."
+                  + (f" Supported: {', '.join(sorted(config.ADZUNA_COUNTRIES))}." if config.jobs_source() == "adzuna" else ""))
         return {"country": country, "stop_reason": reason, **log("plan_search", reason)}
 
     role, location = state.get("role") or "", state.get("location") or ""
@@ -41,6 +41,10 @@ def plan_search(state: AgentState) -> dict:
                 "max_days_old": config.DEFAULT_MAX_DAYS_OLD}
         assumptions.append("Language model unavailable for planning; searched the role exactly as given")
     plan.update({"country": country, "target": config.TARGET_POSTINGS, "base_days": plan["max_days_old"]})
+    if config.jobs_source() == "himalayas" and plan["location"]:
+        assumptions.append(
+            f"Data source Himalayas lists remote jobs by the country a candidate may work from and has no city filter, "
+            f"so '{plan['location']}' was searched as remote jobs open to candidates in {country.upper()}.")
     upd = {"plan": plan, "country": country, **log("plan_search", f"titles={plan['titles']} location={plan['location']!r} "
                                                                   f"days={plan['max_days_old']} country={country}")}
     if assumptions:
@@ -78,7 +82,7 @@ def _summary(res: dict) -> str:
     if res.get("error"):
         return json.dumps({"error": res["error"]})
     return json.dumps({"api_total_matches": res["count"], "postings_returned": len(res["postings"]),
-                       "last_page": len(res["postings"]) < config.RESULTS_PER_PAGE})
+                       "has_more": bool(res.get("has_more"))})
 
 
 def fetch_postings(state: AgentState) -> dict:
@@ -100,7 +104,7 @@ def fetch_postings(state: AgentState) -> dict:
         sig = tuple(sorted(args.items()))
         if sig in seen_calls:
             return {"error": "duplicate call skipped", "count": 0, "postings": []}
-        if used >= config.MAX_TOOL_CALLS or calls >= config.MAX_CALLS_PER_FETCH:
+        if used >= config.MAX_TOOL_CALLS or calls >= config.MAX_CALLS_PER_FETCH or len(collected) >= plan["target"] + 100:
             return {"error": "tool-call budget exhausted for this run", "count": 0, "postings": []}
         seen_calls.add(sig)
         used += 1
@@ -120,7 +124,7 @@ def fetch_postings(state: AgentState) -> dict:
         f"target postings: {plan['target']}; already fetched: {len(collected)}"))]
     try:
         llm = get_llm().bind_tools([search_jobs])
-        for _ in range(8):
+        for _ in range(10):
             ai = llm.invoke(messages)
             messages.append(ai)
             if not ai.tool_calls or len(collected) >= plan["target"]:
@@ -135,9 +139,9 @@ def fetch_postings(state: AgentState) -> dict:
         errors.append(f"model-driven fetch failed ({type(exc).__name__}); using deterministic fetch")
 
     if calls == 0:                                         # model made no usable call -> deterministic fallback
-        for page in range(1, 6):
+        for page in range(1, 15):
             res = run({"title": plan["titles"][0], "page": page})
-            if res.get("error") or len(res["postings"]) < config.RESULTS_PER_PAGE or len(collected) >= plan["target"]:
+            if res.get("error") or not res.get("has_more") or len(collected) >= plan["target"]:
                 break
 
     primary = plan["titles"][0]
@@ -218,8 +222,13 @@ def broaden(state: AgentState) -> dict:
                f"and widened the date range to {plan['max_days_old']} days.")
     else:
         old = plan["location"]
-        plan["location"] = plan.get("wider_location", "")
+        if config.jobs_source() == "himalayas":      # no city filter: widening = also include jobs open worldwide
+            plan["location"] = ""
+            how = "also including remote jobs open to candidates worldwide"
+        else:
+            plan["location"] = plan.get("wider_location", "")
+            how = f"to {plan['location'] or 'the whole country'!r}"
         plan["max_days_old"] = max(plan["max_days_old"], 90)
-        msg = (f"Retry 2: still only {n} relevant postings. Widened the location from {old!r} to "
-               f"{plan['location'] or 'the whole country'!r} and the date range to {plan['max_days_old']} days.")
+        msg = (f"Retry 2: still only {n} relevant postings. Widened the location from {old!r}, {how}, "
+               f"and the date range to {plan['max_days_old']} days.")
     return {"plan": plan, "retries": retries, "retry_log": [msg], **log("broaden", msg)}

@@ -1,0 +1,12 @@
+[intake] request: 'Engineer, Texas'
+[assess_request] unclear (Engineering discipline: 'Engineer' is too broad to search meaningfully): asking 1 question(s)
+[clarify] resumed with 1 answer(s)
+[resolve_answers] role='Software Engineer', location='Texas', 2 assumption(s)
+[plan_search] titles=['Software Engineer', 'Software Developer', 'Application Developer', 'Software Development Engineer'] location='Texas' days=30 country=us
+[fetch_postings] 10 search_jobs call(s), 200 postings fetched so far, API reports ~4892 total matches, 0 error(s)
+[filter_postings] 200 fetched -> 200 after dedupe (removed 0 by id, 0 by company+title+location) -> 134 relevant
+[prepare_analysis] 134 relevant postings -> 6 parallel skill batch(es) of up to 25
+[compute_stats] 134 postings; salaries used=92/99 disclosed; top skills=['Agile', 'APIs', 'TypeScript', 'AI', 'AWS']; outlook=Hard to fill
+[write_brief] attempt 1: model text
+[verify] passed: all numbers and keys trace to computed statistics
+[finalize] brief status=ok

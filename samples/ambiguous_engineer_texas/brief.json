@@ -1,0 +1,459 @@
+{
+  "status": "ok",
+  "generated_at": "2026-12-12 11:17 UTC",
+  "role": "Software Engineer",
+  "location": "Texas",
+  "country": "us",
+  "summary": "This brief covers remote Software Engineer jobs open to candidates in the US, drawn from Himalayas with no city-level filter, so Texas is matched at country level only. Of 200 postings fetched, 134 were relevant, from 110 distinct employers, and 99% of them were posted in the last 14 days. This is a demand-based estimate from job postings and does not measure candidate supply.",
+  "insights": [
+    {
+      "key": "demand",
+      "text": "Demand is broad and fresh: 134 relevant postings came from 110 distinct employers, with a median posting age of 1.0 days. The most active employers are Clera with 6 postings, then PwC and Twilio with 4 each. No single employer dominates.",
+      "confidence": "High",
+      "confidence_reason": "134 supporting postings (>= 30) and consistent",
+      "posting_count": 134,
+      "evidence_ids": [
+        "lemon-io/jobs/senior-back-end-develope",
+        "wagepoint/jobs/senior-software-development-engineer",
+        "samc-situsamc-holdings-corp/jobs/lead-software-engineer-remote-us",
+        "sonatafy-technology/jobs/sr-mobile-developer",
+        "callrevu/jobs/senior-full-stack-engineer",
+        "servicetitan/jobs/principal-software-engineer-mobile",
+        "energyhub/jobs/senior-software-engineer-i-supporthub",
+        "hhaexchange/jobs/principal-software-ai-engineer-identity-access-management",
+        "bamboo-health/jobs/software-engineer",
+        "bel-usa/jobs/senior-full-stack-software-engineer-8754941549",
+        "dickssportinggoods/jobs/software-engineer-ii-supply-chain",
+        "dexcom/jobs/sw-development-engineer-2-9723571635",
+        "tista-science-and-technology-corporation/jobs/senior-software-developer-full-stack",
+        "peraton/jobs/applications-programming-lead-associate",
+        "affirm/jobs/staff-software-engineer-backend-order-platform",
+        "instacart/jobs/senior-ai-applications-engineer-finance",
+        "elire-inc/jobs/senior-ai-full-stack-developer-technical-lead",
+        "perficient/jobs/senior-drupal-developer",
+        "pingwind/jobs/ruby-developer",
+        "unisys/jobs/senior-software-engineer-net-java-federal-civilian",
+        "clera/jobs/member-of-technical-staff-applied-ai",
+        "twilio/jobs/software-engineer-l3-5275620621",
+        "clipbook-com/jobs/founding-senior-software-engineer-sf-latam-uk-europe-8241756821",
+        "clera/jobs/founding-engineer-inference-1078002265",
+        "clera/jobs/product-engineer-consumer-3749346464"
+      ]
+    },
+    {
+      "key": "compensation",
+      "text": "Of 134 relevant postings, 99 disclosed pay and 92 were usable, a disclosure rate of 74%. Employer-stated annual pay has a median of USD 156,950, with a middle range from USD 132,875 to USD 187,661. These figures cover only employer-stated pay and may not reflect total compensation.",
+      "confidence": "High",
+      "confidence_reason": "92 supporting postings (>= 30) and consistent",
+      "posting_count": 92,
+      "evidence_ids": [
+        "samc-situsamc-holdings-corp/jobs/lead-software-engineer-remote-us",
+        "energyhub/jobs/senior-software-engineer-i-supporthub",
+        "hhaexchange/jobs/principal-software-ai-engineer-identity-access-management",
+        "dickssportinggoods/jobs/software-engineer-ii-supply-chain",
+        "dexcom/jobs/sw-development-engineer-2-9723571635",
+        "tista-science-and-technology-corporation/jobs/senior-software-developer-full-stack",
+        "peraton/jobs/applications-programming-lead-associate",
+        "affirm/jobs/staff-software-engineer-backend-order-platform",
+        "instacart/jobs/senior-ai-applications-engineer-finance",
+        "pingwind/jobs/ruby-developer",
+        "unisys/jobs/senior-software-engineer-net-java-federal-civilian",
+        "clera/jobs/member-of-technical-staff-applied-ai",
+        "twilio/jobs/software-engineer-l3-5275620621",
+        "clera/jobs/founding-engineer-inference-1078002265",
+        "clera/jobs/product-engineer-consumer-3749346464",
+        "koniag-government-services/jobs/salesforce-developer-3085662168",
+        "genpact/jobs/lead-engineer-application-development-4c",
+        "clipbook-com/jobs/founding-full-stack-software-engineer-8848127632",
+        "darkroom/jobs/full-stack-engineer-7686879991",
+        "guidewire-software/jobs/staff-engineer-tech-lead-hazardhub",
+        "clera/jobs/founding-engineer-6902582317",
+        "clera/jobs/us-founding-engineer-9931610229",
+        "clera/jobs/mid-level-software-engineer",
+        "teksynap/jobs/software-engineer",
+        "wealthfront/jobs/software-engineer-frontend"
+      ]
+    },
+    {
+      "key": "skills",
+      "text": "The most frequent skills are Agile in 14 postings and APIs and TypeScript in 12 each, followed by AI and AWS in 9 each, then Python in 8 and Java in 7. DevSecOps, React and SQL each appear in 6 postings. Skills are counted from the posting text the API returned, which may be shortened for long ads, so counts may be understated.",
+      "confidence": "High",
+      "confidence_reason": "116 supporting postings (>= 30) and consistent",
+      "posting_count": 116,
+      "evidence_ids": [
+        "peraton/jobs/applications-programming-lead-associate",
+        "jst/jobs/software-engineer-net",
+        "wealthfront/jobs/software-engineer-frontend",
+        "ford/jobs/cloud-platform-software-engineer-global-connected-vehicle-platform-2298395388",
+        "capital-technology-group/jobs/sr-full-stack-engineer",
+        "general-dynamics-information-technology/jobs/full-stack-platform-engineer",
+        "sps-commerce/jobs/senior-software-engineer",
+        "nava/jobs/senior-software-engineer-dynamics-scrum-team-lead",
+        "nava/jobs/senior-software-security-engineer-scrum-team-lead",
+        "nava/jobs/senior-software-engineer-aws-scrum-team-lead-amazon-connect",
+        "fs-studio/jobs/principal-software-engineer-flight-systems",
+        "lockheed-martin-corporation/jobs/full-stack-engineer-sr",
+        "privia-health/jobs/web-data-engineer",
+        "constellation-west/jobs/irs-cas-senior-software-developer-engineer",
+        "bel-usa/jobs/senior-full-stack-software-engineer-8754941549",
+        "tista-science-and-technology-corporation/jobs/senior-software-developer-full-stack",
+        "pingwind/jobs/ruby-developer",
+        "twilio/jobs/software-engineer-l3-5275620621",
+        "clera/jobs/product-engineer-consumer-3749346464",
+        "koniag-government-services/jobs/salesforce-developer-3085662168",
+        "guidewire-software/jobs/staff-engineer-tech-lead-hazardhub",
+        "mirantis/jobs/senior-backend-engineer",
+        "technology-navigators/jobs/remote-senior-software-engineer-c-net-net-core-linux",
+        "ondo-finance/jobs/senior-backend-engineer",
+        "spinquest/jobs/senior-backend-software-engineer"
+      ]
+    },
+    {
+      "key": "outlook",
+      "text": "The outlook is Hard to fill, as a demand-based estimate. It rests on 134 relevant postings, 110 distinct employers and 99% of ads posted in the last 14 days. Postings show employer demand, not candidate supply, so confidence is moderate.",
+      "confidence": "Medium",
+      "confidence_reason": "demand-based estimate; candidate supply is not observed",
+      "posting_count": 134,
+      "evidence_ids": [
+        "lemon-io/jobs/senior-back-end-develope",
+        "wagepoint/jobs/senior-software-development-engineer",
+        "samc-situsamc-holdings-corp/jobs/lead-software-engineer-remote-us",
+        "sonatafy-technology/jobs/sr-mobile-developer",
+        "callrevu/jobs/senior-full-stack-engineer",
+        "servicetitan/jobs/principal-software-engineer-mobile",
+        "energyhub/jobs/senior-software-engineer-i-supporthub",
+        "hhaexchange/jobs/principal-software-ai-engineer-identity-access-management",
+        "bamboo-health/jobs/software-engineer",
+        "bel-usa/jobs/senior-full-stack-software-engineer-8754941549",
+        "dickssportinggoods/jobs/software-engineer-ii-supply-chain",
+        "dexcom/jobs/sw-development-engineer-2-9723571635",
+        "tista-science-and-technology-corporation/jobs/senior-software-developer-full-stack",
+        "peraton/jobs/applications-programming-lead-associate",
+        "affirm/jobs/staff-software-engineer-backend-order-platform",
+        "instacart/jobs/senior-ai-applications-engineer-finance",
+        "elire-inc/jobs/senior-ai-full-stack-developer-technical-lead",
+        "perficient/jobs/senior-drupal-developer",
+        "pingwind/jobs/ruby-developer",
+        "unisys/jobs/senior-software-engineer-net-java-federal-civilian",
+        "clera/jobs/member-of-technical-staff-applied-ai",
+        "twilio/jobs/software-engineer-l3-5275620621",
+        "clipbook-com/jobs/founding-senior-software-engineer-sf-latam-uk-europe-8241756821",
+        "clera/jobs/founding-engineer-inference-1078002265",
+        "clera/jobs/product-engineer-consumer-3749346464"
+      ]
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "Software Engineer",
+    "salary_band": {
+      "currency": "USD",
+      "period": "annual",
+      "p25": 132875.0,
+      "median": 156950.0,
+      "p75": 187661.0,
+      "postings_used": 92
+    },
+    "salary_band_note": "",
+    "top_skills": [
+      "Agile",
+      "APIs",
+      "TypeScript",
+      "AI",
+      "AWS"
+    ],
+    "job_ad_opening": "Join our team as a Software Engineer building modern, API-driven products. You will work with TypeScript, Python and Java on AWS, and collaborate in an Agile environment that is increasingly shaped by AI. Experience with React, SQL and DevSecOps practices will help you hit the ground running."
+  },
+  "outlook": {
+    "label": "Hard to fill",
+    "reason": "Hard to fill (demand-based estimate): 134 relevant postings, 110 distinct employers and 99% of ads posted in the last 14 days.",
+    "basis": "Demand-based estimate from job postings; it does not measure candidate supply.",
+    "confidence": "Medium"
+  },
+  "run_notes": {
+    "questions_asked": [
+      "What type of engineer is this (e.g., software, mechanical, electrical, civil, petroleum, data)?"
+    ],
+    "answers_given": [
+      "Software engineer"
+    ],
+    "assumptions": [
+      "Assumed the whole state of Texas as the location because no specific city was given.",
+      "Assumed USD as the currency because the location is in the United States.",
+      "Data source Himalayas lists remote jobs by the country a candidate may work from and has no city filter, so 'Texas' was searched as remote jobs open to candidates in US."
+    ],
+    "postings_fetched": 200,
+    "postings_after_dedupe": 200,
+    "postings_relevant": 134,
+    "api_total_matches": 4892,
+    "retries": [],
+    "tool_calls": 10,
+    "cache_hits": 0,
+    "errors": [],
+    "verification": "[verify] passed: all numbers and keys trace to computed statistics",
+    "used_template_text": false
+  },
+  "evidence": {
+    "lemon-io/jobs/senior-back-end-develope": {
+      "title": "Senior Back-end Developer",
+      "company": "lemon.io",
+      "url": "https://himalayas.app/companies/lemon-io/jobs/senior-back-end-develope?utm_source=api"
+    },
+    "wagepoint/jobs/senior-software-development-engineer": {
+      "title": "Senior Software Development Engineer",
+      "company": "Wagepoint",
+      "url": "https://himalayas.app/companies/wagepoint/jobs/senior-software-development-engineer?utm_source=api"
+    },
+    "samc-situsamc-holdings-corp/jobs/lead-software-engineer-remote-us": {
+      "title": "Lead Software Engineer - Remote US",
+      "company": "SAMC SitusAMC Holdings Corp",
+      "url": "https://himalayas.app/companies/samc-situsamc-holdings-corp/jobs/lead-software-engineer-remote-us?utm_source=api"
+    },
+    "sonatafy-technology/jobs/sr-mobile-developer": {
+      "title": "Sr Mobile Developer",
+      "company": "Sonatafy Technology",
+      "url": "https://himalayas.app/companies/sonatafy-technology/jobs/sr-mobile-developer?utm_source=api"
+    },
+    "callrevu/jobs/senior-full-stack-engineer": {
+      "title": "Senior Full Stack Engineer",
+      "company": "CallRevu",
+      "url": "https://himalayas.app/companies/callrevu/jobs/senior-full-stack-engineer?utm_source=api"
+    },
+    "servicetitan/jobs/principal-software-engineer-mobile": {
+      "title": "Principal Software Engineer, Mobile",
+      "company": "ServiceTitan",
+      "url": "https://himalayas.app/companies/servicetitan/jobs/principal-software-engineer-mobile?utm_source=api"
+    },
+    "energyhub/jobs/senior-software-engineer-i-supporthub": {
+      "title": "Senior Software Engineer I, SupportHub",
+      "company": "EnergyHub",
+      "url": "https://himalayas.app/companies/energyhub/jobs/senior-software-engineer-i-supporthub?utm_source=api"
+    },
+    "hhaexchange/jobs/principal-software-ai-engineer-identity-access-management": {
+      "title": "Principal Software AI Engineer - Identity Access Management",
+      "company": "HHAeXchange",
+      "url": "https://himalayas.app/companies/hhaexchange/jobs/principal-software-ai-engineer-identity-access-management?utm_source=api"
+    },
+    "bamboo-health/jobs/software-engineer": {
+      "title": "Software Engineer",
+      "company": "Bamboo Health",
+      "url": "https://himalayas.app/companies/bamboo-health/jobs/software-engineer?utm_source=api"
+    },
+    "bel-usa/jobs/senior-full-stack-software-engineer-8754941549": {
+      "title": "Senior Full Stack Software Engineer",
+      "company": "BEL USA",
+      "url": "https://himalayas.app/companies/bel-usa/jobs/senior-full-stack-software-engineer-8754941549?utm_source=api"
+    },
+    "dickssportinggoods/jobs/software-engineer-ii-supply-chain": {
+      "title": "Software Engineer II - Supply Chain",
+      "company": "DICK'S Sporting Goods",
+      "url": "https://himalayas.app/companies/dickssportinggoods/jobs/software-engineer-ii-supply-chain?utm_source=api"
+    },
+    "dexcom/jobs/sw-development-engineer-2-9723571635": {
+      "title": "SW Development Engineer 2",
+      "company": "Dexcom",
+      "url": "https://himalayas.app/companies/dexcom/jobs/sw-development-engineer-2-9723571635?utm_source=api"
+    },
+    "tista-science-and-technology-corporation/jobs/senior-software-developer-full-stack": {
+      "title": "Senior Software Developer (Full Stack)",
+      "company": "TISTA Science and Technology Corporation",
+      "url": "https://himalayas.app/companies/tista-science-and-technology-corporation/jobs/senior-software-developer-full-stack?utm_source=api"
+    },
+    "peraton/jobs/applications-programming-lead-associate": {
+      "title": "Applications Programming, Lead Associate",
+      "company": "Peraton",
+      "url": "https://himalayas.app/companies/peraton/jobs/applications-programming-lead-associate?utm_source=api"
+    },
+    "affirm/jobs/staff-software-engineer-backend-order-platform": {
+      "title": "Staff Software Engineer, Backend (Order Platform)",
+      "company": "Affirm",
+      "url": "https://himalayas.app/companies/affirm/jobs/staff-software-engineer-backend-order-platform?utm_source=api"
+    },
+    "instacart/jobs/senior-ai-applications-engineer-finance": {
+      "title": "Senior AI Applications Engineer, Finance",
+      "company": "Instacart",
+      "url": "https://himalayas.app/companies/instacart/jobs/senior-ai-applications-engineer-finance?utm_source=api"
+    },
+    "elire-inc/jobs/senior-ai-full-stack-developer-technical-lead": {
+      "title": "Senior AI Full-Stack Developer / Technical Lead",
+      "company": "Elire Inc",
+      "url": "https://himalayas.app/companies/elire-inc/jobs/senior-ai-full-stack-developer-technical-lead?utm_source=api"
+    },
+    "perficient/jobs/senior-drupal-developer": {
+      "title": "Senior Drupal Developer",
+      "company": "Perficient",
+      "url": "https://himalayas.app/companies/perficient/jobs/senior-drupal-developer?utm_source=api"
+    },
+    "pingwind/jobs/ruby-developer": {
+      "title": "Ruby Developer",
+      "company": "PingWind",
+      "url": "https://himalayas.app/companies/pingwind/jobs/ruby-developer?utm_source=api"
+    },
+    "unisys/jobs/senior-software-engineer-net-java-federal-civilian": {
+      "title": "Senior Software Engineer (.NET/Java) - Federal Civilian",
+      "company": "Unisys",
+      "url": "https://himalayas.app/companies/unisys/jobs/senior-software-engineer-net-java-federal-civilian?utm_source=api"
+    },
+    "clera/jobs/member-of-technical-staff-applied-ai": {
+      "title": "Member of Technical Staff, Applied AI",
+      "company": "Clera",
+      "url": "https://himalayas.app/companies/clera/jobs/member-of-technical-staff-applied-ai?utm_source=api"
+    },
+    "twilio/jobs/software-engineer-l3-5275620621": {
+      "title": "Software Engineer (L3)",
+      "company": "Twilio",
+      "url": "https://himalayas.app/companies/twilio/jobs/software-engineer-l3-5275620621?utm_source=api"
+    },
+    "clipbook-com/jobs/founding-senior-software-engineer-sf-latam-uk-europe-8241756821": {
+      "title": "Founding Senior Software Engineer (SF, LATAM, UK & Europe)",
+      "company": "Clipbook",
+      "url": "https://himalayas.app/companies/clipbook-com/jobs/founding-senior-software-engineer-sf-latam-uk-europe-8241756821?utm_source=api"
+    },
+    "clera/jobs/founding-engineer-inference-1078002265": {
+      "title": "Founding Engineer, Inference",
+      "company": "Clera",
+      "url": "https://himalayas.app/companies/clera/jobs/founding-engineer-inference-1078002265?utm_source=api"
+    },
+    "clera/jobs/product-engineer-consumer-3749346464": {
+      "title": "Product Engineer, Consumer",
+      "company": "Clera",
+      "url": "https://himalayas.app/companies/clera/jobs/product-engineer-consumer-3749346464?utm_source=api"
+    },
+    "koniag-government-services/jobs/salesforce-developer-3085662168": {
+      "title": "Salesforce Developer",
+      "company": "Koniag Government Services",
+      "url": "https://himalayas.app/companies/koniag-government-services/jobs/salesforce-developer-3085662168?utm_source=api"
+    },
+    "genpact/jobs/lead-engineer-application-development-4c": {
+      "title": "Lead Engineer, Application Development 4C",
+      "company": "Genpact",
+      "url": "https://himalayas.app/companies/genpact/jobs/lead-engineer-application-development-4c?utm_source=api"
+    },
+    "clipbook-com/jobs/founding-full-stack-software-engineer-8848127632": {
+      "title": "Founding Full-Stack Software Engineer",
+      "company": "Clipbook",
+      "url": "https://himalayas.app/companies/clipbook-com/jobs/founding-full-stack-software-engineer-8848127632?utm_source=api"
+    },
+    "darkroom/jobs/full-stack-engineer-7686879991": {
+      "title": "Full-Stack Engineer",
+      "company": "Darkroom",
+      "url": "https://himalayas.app/companies/darkroom/jobs/full-stack-engineer-7686879991?utm_source=api"
+    },
+    "guidewire-software/jobs/staff-engineer-tech-lead-hazardhub": {
+      "title": "Staff Engineer / Tech Lead- HazardHub",
+      "company": "Guidewire Software",
+      "url": "https://himalayas.app/companies/guidewire-software/jobs/staff-engineer-tech-lead-hazardhub?utm_source=api"
+    },
+    "clera/jobs/founding-engineer-6902582317": {
+      "title": "Founding Engineer",
+      "company": "Clera",
+      "url": "https://himalayas.app/companies/clera/jobs/founding-engineer-6902582317?utm_source=api"
+    },
+    "clera/jobs/us-founding-engineer-9931610229": {
+      "title": "US Founding Engineer",
+      "company": "Clera",
+      "url": "https://himalayas.app/companies/clera/jobs/us-founding-engineer-9931610229?utm_source=api"
+    },
+    "clera/jobs/mid-level-software-engineer": {
+      "title": "Mid-Level Software Engineer",
+      "company": "Clera",
+      "url": "https://himalayas.app/companies/clera/jobs/mid-level-software-engineer?utm_source=api"
+    },
+    "teksynap/jobs/software-engineer": {
+      "title": "Software Engineer",
+      "company": "TekSynap",
+      "url": "https://himalayas.app/companies/teksynap/jobs/software-engineer?utm_source=api"
+    },
+    "wealthfront/jobs/software-engineer-frontend": {
+      "title": "Software Engineer, Frontend",
+      "company": "Wealthfront",
+      "url": "https://himalayas.app/companies/wealthfront/jobs/software-engineer-frontend?utm_source=api"
+    },
+    "jst/jobs/software-engineer-net": {
+      "title": "Software Engineer (.NET)",
+      "company": "JST",
+      "url": "https://himalayas.app/companies/jst/jobs/software-engineer-net?utm_source=api"
+    },
+    "ford/jobs/cloud-platform-software-engineer-global-connected-vehicle-platform-2298395388": {
+      "title": "Cloud Platform Software Engineer — Global Connected Vehicle Platform",
+      "company": "Ford",
+      "url": "https://himalayas.app/companies/ford/jobs/cloud-platform-software-engineer-global-connected-vehicle-platform-2298395388?utm_source=api"
+    },
+    "capital-technology-group/jobs/sr-full-stack-engineer": {
+      "title": "Sr. Full Stack Engineer",
+      "company": "Capital Technology Group",
+      "url": "https://himalayas.app/companies/capital-technology-group/jobs/sr-full-stack-engineer?utm_source=api"
+    },
+    "general-dynamics-information-technology/jobs/full-stack-platform-engineer": {
+      "title": "Full Stack Platform Engineer",
+      "company": "General Dynamics Information Technology",
+      "url": "https://himalayas.app/companies/general-dynamics-information-technology/jobs/full-stack-platform-engineer?utm_source=api"
+    },
+    "sps-commerce/jobs/senior-software-engineer": {
+      "title": "Senior Software Engineer",
+      "company": "SPS Commerce",
+      "url": "https://himalayas.app/companies/sps-commerce/jobs/senior-software-engineer?utm_source=api"
+    },
+    "nava/jobs/senior-software-engineer-dynamics-scrum-team-lead": {
+      "title": "Senior Software Engineer (Dynamics) - Scrum Team Lead",
+      "company": "Nava",
+      "url": "https://himalayas.app/companies/nava/jobs/senior-software-engineer-dynamics-scrum-team-lead?utm_source=api"
+    },
+    "nava/jobs/senior-software-security-engineer-scrum-team-lead": {
+      "title": "Senior Software & Security Engineer - Scrum Team Lead",
+      "company": "Nava",
+      "url": "https://himalayas.app/companies/nava/jobs/senior-software-security-engineer-scrum-team-lead?utm_source=api"
+    },
+    "nava/jobs/senior-software-engineer-aws-scrum-team-lead-amazon-connect": {
+      "title": "Senior Software Engineer (AWS) - Scrum Team Lead, Amazon Connect",
+      "company": "Nava",
+      "url": "https://himalayas.app/companies/nava/jobs/senior-software-engineer-aws-scrum-team-lead-amazon-connect?utm_source=api"
+    },
+    "fs-studio/jobs/principal-software-engineer-flight-systems": {
+      "title": "Principal Software Engineer- Flight Systems",
+      "company": "FS Studio",
+      "url": "https://himalayas.app/companies/fs-studio/jobs/principal-software-engineer-flight-systems?utm_source=api"
+    },
+    "lockheed-martin-corporation/jobs/full-stack-engineer-sr": {
+      "title": "Full Stack Engineer Sr",
+      "company": "Lockheed Martin Corporation",
+      "url": "https://himalayas.app/companies/lockheed-martin-corporation/jobs/full-stack-engineer-sr?utm_source=api"
+    },
+    "privia-health/jobs/web-data-engineer": {
+      "title": "Web Data Engineer",
+      "company": "Privia Health",
+      "url": "https://himalayas.app/companies/privia-health/jobs/web-data-engineer?utm_source=api"
+    },
+    "constellation-west/jobs/irs-cas-senior-software-developer-engineer": {
+      "title": "IRS CAS-Senior Software Developer/Engineer",
+      "company": "Constellation West",
+      "url": "https://himalayas.app/companies/constellation-west/jobs/irs-cas-senior-software-developer-engineer?utm_source=api"
+    },
+    "mirantis/jobs/senior-backend-engineer": {
+      "title": "Senior Backend Engineer",
+      "company": "Mirantis",
+      "url": "https://himalayas.app/companies/mirantis/jobs/senior-backend-engineer?utm_source=api"
+    },
+    "technology-navigators/jobs/remote-senior-software-engineer-c-net-net-core-linux": {
+      "title": "REMOTE Senior Software Engineer - C#, .NET/.NET Core, Linux",
+      "company": "Technology Navigators",
+      "url": "https://himalayas.app/companies/technology-navigators/jobs/remote-senior-software-engineer-c-net-net-core-linux?utm_source=api"
+    },
+    "ondo-finance/jobs/senior-backend-engineer": {
+      "title": "Senior Backend Engineer",
+      "company": "Ondo Finance",
+      "url": "https://himalayas.app/companies/ondo-finance/jobs/senior-backend-engineer?utm_source=api"
+    },
+    "spinquest/jobs/senior-backend-software-engineer": {
+      "title": "Senior Backend Software Engineer",
+      "company": "SpinQuest",
+      "url": "https://himalayas.app/companies/spinquest/jobs/senior-backend-software-engineer?utm_source=api"
+    }
+  },
+  "limitations": [
+    "Skills are counted from the posting text returned by the jobs API (long ads may be shortened), so counts can be lower bounds.",
+    "Salary statistics use only employer-stated pay (predicted salaries are excluded); many postings do not disclose pay. Hourly and monthly amounts are converted to annual; amounts quoted in another currency are excluded, never converted.",
+    "Postings measure employer demand, not candidate supply; the hiring outlook is a demand-based estimate.",
+    "Single data source (Himalayas): Remote jobs by country eligibility; no city-level filter. Assessment prototype; check the source's terms before production use."
+  ],
+  "attribution": "Job data from Himalayas (https://himalayas.app). Links open the original postings on Himalayas."
+}

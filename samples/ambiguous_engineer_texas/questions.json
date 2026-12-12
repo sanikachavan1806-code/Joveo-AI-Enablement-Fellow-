@@ -1,0 +1,11 @@
+[
+  {
+    "pause": "clarify",
+    "questions": [
+      "What type of engineer is this (e.g., software, mechanical, electrical, civil, petroleum, data)?"
+    ],
+    "answers": [
+      "Software engineer"
+    ]
+  }
+]
